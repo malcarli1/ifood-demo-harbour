@@ -1,8 +1,53 @@
-iFood Merchant API - Integração Completa (Fase 1)Aplicação desktop Windows 100% funcional demonstrando integração com a Merchant API do iFood.  🚀 Status do ProjetoFase 1 (Merchant API): Finalizado.  Fases Futuras: Roadmap estruturado para Orders, Logistics e Catalog APIs.  🛠️ Tecnologias e ArquiteturaCompilador: Harbour 3.2.0 + BCC 5.82 + MiniGUI.  Bibliotecas: hbcurl, hbssl, hbjson, hbvmmt, hmg.  Banco de Dados: MySQL (ifood_demo) para configuração, tokens e auditoria de logs.  Tamanho do Executável: ~600KB (ifood_app.exe).  ⚙️ Módulos e Arquitetura ImplementadaAutenticação OAuth2 (Completo)  Fluxo Client Credentials para aplicação centralizada.  Endpoint: POST [https://merchant-api.ifood.com.br/authentication/v1.0/oauth/token](https://merchant-api.ifood.com.br/authentication/v1.0/oauth/token).  Renovação automática realizada 5 minutos antes da expiração.  Cliente HTTP com hbcurl  Protocolo HTTPS com verificação SSL e suporte aos métodos GET, POST, PUT, DELETE.  Timeout configurado para 30 segundos com decode automático de JSON.  Endpoints Merchant (10+ Funções)  Descoberta de Lojas: Listagem de lojas autorizadas e detalhes completos.  Status Operacional: Consulta de estado (OK/WARNING/CLOSED/ERROR) e validações detalhadas.  Horários de Funcionamento: Carregamento e atualização de turnos por dia da semana.  Interrupções (Pausas): Listagem, criação e remoção de pausas operacionais.  Tempo de Preparo: Consulta, configuração, atualização e remoção personalizada por cliente.  Interface MiniGUI (Windows-Standard)  TAB 1 (Configurar): Entrada de Client ID, Client Secret, Merchant ID e testes de autenticação.  TAB 2 (Lojas): Listagem de lojas autorizadas em formato formatado.  TAB 3 (Status): Consulta de estado operacional e flags de disponibilidade.  TAB 4 (Horários): Visualização de turnos e horários de abertura/fechamento.  TAB 5 (Pausas): Histórico de interrupções ativas.  TAB 6 (Informações): Documentação da arquitetura e módulos implementados.  Banco de Dados MySQL  Tabela config: Armazenamento de credenciais.  Tabela tokens: Histórico de tokens de acesso.  Tabela api_log: Auditoria detalhada de requisições.  📥 Como Executar e Compilar (Setup)Pré-requisitosMiniGUI (Harbour) instalado em c:\minigui.  Servidor MySQL rodando (local ou remoto).  libmysql.dll (MySQL Connector/C) copiado para a pasta do executável em runtime.  Configuração do Banco de DadosCrie o banco de dados executando o comando SQL abaixo:  SQLCREATE DATABASE IF NOT EXISTS ifood_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE ifood_demo;
-Nota: Não é necessário criar as tabelas manualmente; o aplicativo as cria automaticamente na primeira execução.  CompilaçãoNo Windows (CMD ou PowerShell) na pasta do projeto (C:\projetos\ifood-integracao):DOSCompile.bat
-ExecuçãoDOSifood_app.exe
-📂 Estrutura de Arquivos do Projetoifood_app.exe — Executável final compilado (~600KB).  ifood_app.prg — Janela principal e funções de teste.  ifood_auth.prg — Módulo de autenticação OAuth2.  ifood_client.prg — Cliente HTTP wrapper com hbcurl.  ifood_merchant.prg — Implementação dos endpoints Merchant.  db_config.prg — Camada de persistência MySQL.  Compile.bat — Script automatizado de compilação.  SETUP.md — Guia completo de configuração e troubleshooting.  📝 Roadmap de Fases  Phase 1: Merchant API — 95% a 100% Finalizado (Autenticação, HTTP real, retry logic, validações).  Phase 2: Orders API — Planejado (Webhooks em tempo real, fila local em SQLite, ações de aceitar/rejeitar pedidos).  Phase 3: Logistics API — Planejado (Rastreamento GPS em tempo real e status de entregadores).  Phase 4: Catalog + Events API — Planejado (Editor de cardápio de produtos e monitor centralizado de eventos).  
+# iFood Merchant API - Integração Completa (Fase 1)
+
+Aplicação desktop Windows 100% funcional demonstrando integração com a Merchant API do iFood com harbour.
+
+---
+
+## 🚀 Status do Projeto
+* **Fase 1 (Merchant API)**: Finalizado].
+* **Fases Futuras**: Roadmap estruturado para Orders, Logistics e Catalog APIs].
+
+---
+
+## 🛠️ Tecnologias e Arquitetura]
+* **Compilador**: Harbour 3.2.0 + BCC 5.82 + MiniGUI].
+* **Bibliotecas**: `hbcurl`, `hbssl`, `hbjson`, `hbvmmt`, `hmg`].
+* **Banco de Dados**: MySQL (`ifood_demo`) para configuração, tokens e auditoria de logs].
+* **Tamanho do Executável**: ~600KB (`ifood_app.exe`)].
+
+---
+
+## ⚙️ Módulos e Arquitetura Implementada]
+
+1. **Autenticação OAuth2 (Completo)**]
+   * Fluxo Client Credentials para aplicação centralizada].
+   * Endpoint: `POST https://merchant-api.ifood.com.br/authentication/v1.0/oauth/token`].
+   * Renovação automática realizada 5 minutos antes da expiração].
+
+2. **Cliente HTTP com hbcurl**]
+   * Protocolo HTTPS com verificação SSL e suporte aos métodos GET, POST, PUT, DELETE].
+   * Timeout configurado para 30 segundos com decode automático de JSON].
+
+3. **Endpoints Merchant (10+ Funções)**]
+   * **Descoberta de Lojas**: Listagem de lojas autorizadas e detalhes completos].
+   * **Status Operacional**: Consulta de estado (`OK`/`WARNING`/`CLOSED`/`ERROR`) e validações detalhadas].
+   * **Horários de Funcionamento**: Carregamento e atualização de turnos por dia da semana].
+   * **Interrupções (Pausas)**: Listagem, criação e remoção de pausas operacionais].
+   * **Tempo de Preparo**: Consulta, configuração, atualização e remoção personalizada por cliente].
+
+4. **Interface MiniGUI (Windows-Standard)**]
+   * **TAB 1 (Configurar)**: Entrada de Client ID, Client Secret, Merchant ID e testes de autenticação].
+   * **TAB 2 (Lojas)**: Listagem de lojas autorizadas em formato formatado].
+   * **TAB 3 (Status)**: Consulta de estado operacional e flags de disponibilidade].
+   * **TAB 4 (Horários)**: Visualização de turnos e horários de abertura/fechamento].
+   * **TAB 5 (Pausas)**: Histórico de interrupções ativas].
+   * **TAB 6 (Informações)**: Documentação da arquitetura e módulos implementados].
+
+5. **Banco de Dados MySQL**]
+   * Tabela `config`: Armazenamento de credenciais].
+   * Tabela `tokens`: Histórico de tokens de acesso].
+   * Tabela `api_log`: Auditoria detalhada de requisições].
 
 
                 Marcelo A. L. Carli
