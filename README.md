@@ -49,11 +49,10 @@ Aplicação desktop Windows 100% funcional demonstrando integração com a Merch
    * Tabela `tokens`: Histórico de tokens de acesso].
    * Tabela `api_log`: Auditoria detalhada de requisições].
 
-
                 Marcelo A. L. Carli
                       Marília/SP
          Capital Nacional do Alimento ®
       https://malc-informatica.ueniweb.com
                  Insta: @malcarli25
       Email / Skype: marceloalcarli@gmail.com
-
+     
