@@ -1,6 +1,6 @@
 # iFood Merchant API - Integração Completa (Fase 1)
 
-Aplicação desktop Windows 100% funcional demonstrando integração com a Merchant API do iFood com harbour.
+Aplicação desktop Windows 100% funcional demonstrando integração com a Merchant API do iFood com compilador harbour.
 
 ---
 
@@ -49,10 +49,11 @@ Aplicação desktop Windows 100% funcional demonstrando integração com a Merch
    * Tabela `tokens`: Histórico de tokens de acesso].
    * Tabela `api_log`: Auditoria detalhada de requisições].
 
-                Marcelo A. L. Carli
-                      Marília/SP
-         Capital Nacional do Alimento ®
-      https://malc-informatica.ueniweb.com
-                 Insta: @malcarli25
-      Email / Skype: marceloalcarli@gmail.com
-     
+<div align="center">
+
+**Marcelo A. L. Carli**<br>
+Marília/SP<br>
+Capital Nacional do Alimento ®<br><br>
+https://malc-informatica.ueniweb.com | Insta: @malcarli25 | E-mail/Skype: marceloalcarli@gmail.com
+
+</div>
